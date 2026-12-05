@@ -1,5 +1,10 @@
 # TryHackMe: Tomghost – Vulnerability Assessment & Penetration Testing
 
+NAME : ANIS SOFIA BINTI ADNAN
+ID : 52215226027
+LAB : L01B01 
+SUBJECT : IKB21403 VULNERABILITY ANALYSIS
+
 ## 1. Project Overview
 
 This project documents a practical Vulnerability Assessment and Penetration Testing (VAPT) exercise conducted on the **Tomghost** machine available on TryHackMe.
@@ -24,6 +29,11 @@ The exercise was performed using Kali Linux in an authorised and controlled TryH
 | Main Vulnerability | Ghostcat (CVE-2020-1938) |
 
 *Note: The target IP address represents the address assigned during this assessment. TryHackMe may assign a different IP address in another session.*
+
+<img width="975" height="474" alt="image" src="https://github.com/user-attachments/assets/d0775a38-e1c5-4d44-8f2c-a0458b230a0a" />
+
+<img width="975" height="221" alt="image" src="https://github.com/user-attachments/assets/88a9caf4-49ed-4075-88a1-5834aabf7054" />
+
 
 ## 3. Tools Used
 
@@ -54,7 +64,7 @@ The assessment was conducted using seven phases:
 
 ---
 
-## 4.1 Reconnaissance
+## 1. Reconnaissance
 
 The reconnaissance phase was conducted to identify the target machine and verify network connectivity before proceeding with further assessment.
 
@@ -74,7 +84,8 @@ The target responded successfully to all four ICMP requests, with 0% packet loss
 
 **Evidence:**
 
-![Connectivity Test](screenshots/01_reconnaissance_connectivity.png)
+<img width="676" height="229" alt="image" src="https://github.com/user-attachments/assets/121b53bb-de36-4932-a326-c54f9282b151" />
+
 
 ### Step 2: Initial Nmap Scan
 
@@ -105,11 +116,11 @@ However, the identified software version alone was not sufficient to confirm the
 
 **Evidence:**
 
-![Initial Nmap Scan](screenshots/02_reconnaissance_nmap.png)
+<img width="688" height="327" alt="image" src="https://github.com/user-attachments/assets/0dfb34cd-a87b-4ebc-808c-9c2080bf9a84" />
 
 ---
 
-## 4.2 Port and Service Scanning
+## 2. Port and Service Scanning
 
 This phase focused on examining the identified HTTP and AJP services to understand their responses and functionality.
 
@@ -133,7 +144,8 @@ Several application paths, including `/manager/html` and `/host-manager/html`, w
 
 **Evidence:**
 
-![HTTP Service Verification](screenshots/03_http_service_verification.png)
+<img width="784" height="521" alt="image" src="https://github.com/user-attachments/assets/55d89422-c13e-4e8f-8264-752da5b0bdd0" />
+
 
 ### Step 2: AJP Headers and Methods Examination
 
@@ -162,7 +174,8 @@ The exposed AJP connector was considered relevant for further investigation beca
 
 **Evidence:**
 
-![AJP Headers and Methods](screenshots/04_ajp_service_scan.png)
+<img width="726" height="314" alt="image" src="https://github.com/user-attachments/assets/e83f2d44-12c7-497f-9b99-8fd92247adc1" />
+
 
 ### Step 3: AJP Request Examination
 
@@ -184,11 +197,12 @@ This confirmed that the AJP connector was capable of processing requests and ret
 
 **Evidence:**
 
-![AJP Request](screenshots/05_ajp_request.png)
+<img width="867" height="391" alt="image" src="https://github.com/user-attachments/assets/2afe7d21-fe7d-4979-84b1-3040c728d95e" />
+
 
 ---
 
-## 4.3 Enumeration
+## 3. Enumeration
 
 The enumeration phase focused on identifying web directories and examining the accessibility of the Tomcat management interfaces.
 
@@ -222,7 +236,8 @@ The HTTP 302 responses indicated redirection but did not confirm that the manage
 
 **Evidence:**
 
-![Gobuster Enumeration](screenshots/06_gobuster_directory_enumeration.png)
+<img width="689" height="395" alt="image" src="https://github.com/user-attachments/assets/458390f3-4d1a-4a8d-acc0-ce5a02ee578d" />
+
 
 ### Step 2: Tomcat Manager Access Examination
 
@@ -246,7 +261,8 @@ Although the Manager interface was discovered during directory enumeration, remo
 
 **Evidence:**
 
-![Tomcat Manager Access Restriction](screenshots/07_manager_access_restriction.png)
+<img width="687" height="514" alt="image" src="https://github.com/user-attachments/assets/a6b42fd1-607c-4774-a022-09ac1cf50f63" />
+
 
 ### Step 3: Tomcat Host Manager Access Examination
 
@@ -270,11 +286,12 @@ Both management interfaces were discovered but restricted from remote access. Fu
 
 **Evidence:**
 
-![Tomcat Host Manager Access Restriction](screenshots/08_host_manager_access_restriction.png)
+<img width="705" height="429" alt="image" src="https://github.com/user-attachments/assets/37d09d9f-6312-4dc4-93e5-66a3d52ff904" />
+
 
 ---
 
-## 4.4 Vulnerability Assessment
+## 4. Vulnerability Assessment
 
 This phase focused on investigating whether the Apache Tomcat installation was affected by Ghostcat (CVE-2020-1938).
 
@@ -302,7 +319,8 @@ The module was designed to assess Apache Tomcat's AJP file disclosure vulnerabil
 
 **Evidence:**
 
-![Ghostcat Module Search](screenshots/09_ghostcat_module_search.png)
+<img width="841" height="250" alt="image" src="https://github.com/user-attachments/assets/b8cf174a-0373-4a7a-b3e8-3ca2d1f7ac11" />
+
 
 ### Step 2: Examining Module Information
 
@@ -330,7 +348,8 @@ The target's Apache Tomcat version 9.0.30 fell within the affected version range
 
 **Evidence:**
 
-![Ghostcat Module Information](screenshots/10_ghostcat_module_information.png)
+<img width="805" height="503" alt="image" src="https://github.com/user-attachments/assets/a7e1a984-1ab1-4030-9df0-c9f9c1e41e09" />
+
 
 ### Step 3: Configuring the Module
 
@@ -366,7 +385,8 @@ The module was configured with:
 
 **Evidence:**
 
-![Ghostcat Module Options](screenshots/11_ghostcat_module_options.png)
+<img width="808" height="240" alt="image" src="https://github.com/user-attachments/assets/a441aed5-3222-447e-a47a-8f224f52639e" />
+
 
 ### Step 4: Vulnerability Validation
 
@@ -390,11 +410,12 @@ The successful retrieval of `/WEB-INF/web.xml` confirmed unauthorised file discl
 
 **Evidence:**
 
-![Ghostcat Vulnerability Check](screenshots/12_ghostcat_vulnerability_check.png)
+<img width="975" height="72" alt="image" src="https://github.com/user-attachments/assets/e9acb071-c26a-4008-a8de-035719851c39" />
+
 
 ---
 
-## 4.5 Exploitation and Initial Access
+## 5. Exploitation and Initial Access
 
 After confirming the vulnerability, further testing was conducted to determine whether sensitive application information could be retrieved and used to obtain initial access.
 
@@ -422,7 +443,8 @@ The discovered credentials were used for further authentication testing.
 
 **Evidence:**
 
-![Ghostcat File Disclosure](screenshots/13_ghostcat_file_disclosure.png)
+<img width="915" height="476" alt="image" src="https://github.com/user-attachments/assets/e384c3ab-5c5c-4753-8d22-63d8d609cd4a" />
+
 
 ### Step 2: Establishing SSH Access
 
@@ -444,7 +466,8 @@ The successful login demonstrated that information disclosed through the vulnera
 
 **Evidence:**
 
-![SSH Initial Access](screenshots/14_ssh_initial_access.png)
+<img width="919" height="394" alt="image" src="https://github.com/user-attachments/assets/76a720e7-8b72-4f31-98fb-bc7b1e3791b4" />
+
 
 ### Step 3: Verifying Initial Access
 
@@ -474,11 +497,11 @@ However, the account did not have root privileges. Therefore, further privilege 
 
 **Evidence:**
 
-![Initial Access Verification](screenshots/15_initial_access_verification.png)
+<img width="614" height="157" alt="image" src="https://github.com/user-attachments/assets/a53ac499-b686-4e9c-ab40-8752249a291b" />
 
 ---
 
-## 4.6 Privilege Escalation
+## 6. Privilege Escalation
 
 The privilege escalation phase focused on investigating the files available to the initial user, recovering additional credentials and identifying a path to root-level access.
 
@@ -507,7 +530,8 @@ These files were selected for further investigation because the encrypted creden
 
 **Evidence:**
 
-![PGP File Identification](screenshots/16_pgp_file_identification.png)
+<img width="603" height="234" alt="image" src="https://github.com/user-attachments/assets/943ff659-d94a-46a8-9289-dd40e6509c48" />
+
 
 ### Step 2: Checking PGP Key Details
 
@@ -535,7 +559,10 @@ The private key could not be used to decrypt the credential file without first r
 
 **Evidence:**
 
-![PGP Key Details](screenshots/17_pgp_key_details.png)
+<img width="667" height="200" alt="image" src="https://github.com/user-attachments/assets/6dac7e58-146e-4129-8dd6-aa99b8394003" />
+
+<img width="913" height="591" alt="image" src="https://github.com/user-attachments/assets/182b88c0-0652-470a-8994-1cb5a61c990f" />
+
 
 ### Step 3: Transferring PGP Files to Kali Linux
 
@@ -557,7 +584,8 @@ The files were transferred to the local environment to perform password recovery
 
 **Evidence:**
 
-![PGP File Transfer](screenshots/18_pgp_files_transferred.png)
+<img width="975" height="250" alt="image" src="https://github.com/user-attachments/assets/6fc99c44-ee39-4c5e-87a8-68e317888e8a" />
+
 
 ### Step 4: Extracting the PGP Private Key Hash
 
@@ -583,7 +611,8 @@ The extracted hash provided the required input for John the Ripper to attempt pa
 
 **Evidence:**
 
-![PGP Hash Extraction](screenshots/19_pgp_hash_extraction.png)
+<img width="686" height="247" alt="image" src="https://github.com/user-attachments/assets/6d5a6a60-7cfb-4909-b9a8-83461edc2688" />
+
 
 ### Step 5: Recovering the PGP Passphrase
 
@@ -613,7 +642,8 @@ This allowed the assessment to proceed with importing the private key and decryp
 
 **Evidence:**
 
-![John the Ripper Passphrase Recovery](screenshots/20_john_passphrase_cracking.png)
+<img width="689" height="339" alt="image" src="https://github.com/user-attachments/assets/0ed44819-dc40-4a2f-af9c-b9b6927336ee" />
+
 
 ### Step 6: Importing the PGP Private Key
 
@@ -637,7 +667,8 @@ The successful import allowed GPG to use the private key for the subsequent decr
 
 **Evidence:**
 
-![PGP Key Import](screenshots/21_pgp_key_import.png)
+<img width="747" height="266" alt="image" src="https://github.com/user-attachments/assets/9c1d7354-60b8-4804-a180-0c4e788ccc7a" />
+
 
 ### Step 7: Decrypting the Credential File
 
@@ -659,7 +690,8 @@ The recovered credentials provided an opportunity to access another user account
 
 **Evidence:**
 
-![PGP Credential Decryption](screenshots/22_pgp_credential_decryption.png)
+<img width="837" height="126" alt="image" src="https://github.com/user-attachments/assets/2c9bf344-17fe-4c0c-b058-b6b1912f9722" />
+
 
 ### Step 8: Establishing SSH Access as Merlin
 
@@ -681,7 +713,8 @@ The successful login demonstrated that the encrypted credential file contained v
 
 **Evidence:**
 
-![Merlin SSH Access](screenshots/23_merlin_ssh_access.png)
+<img width="926" height="244" alt="image" src="https://github.com/user-attachments/assets/ea70f324-9fdc-47c5-8783-9aff96827fa5" />
+
 
 ### Step 9: Enumerating Merlin's Privileges
 
@@ -717,7 +750,8 @@ This finding was investigated further to obtain root access.
 
 **Evidence:**
 
-![Merlin Privilege Enumeration](screenshots/24_merlin_privilege_enumeration.png)
+<img width="975" height="191" alt="image" src="https://github.com/user-attachments/assets/a24f118f-88f2-4b98-9299-52f841e23742" />
+
 
 ### Step 10: Obtaining Root Access
 
@@ -755,7 +789,8 @@ This confirmed successful privilege escalation from the `merlin` account to root
 
 **Evidence:**
 
-![Root Access](screenshots/25_root_access.png)
+<img width="894" height="127" alt="image" src="https://github.com/user-attachments/assets/288c76f1-46d2-4eed-abe0-98f20e82b40a" />
+
 
 ### Step 11: Verifying Root Privileges
 
@@ -781,11 +816,12 @@ The successful verification confirmed that administrative access to the target m
 
 **Evidence:**
 
-![Root Access Verification](screenshots/26_root_verification.png)
+<img width="894" height="127" alt="image" src="https://github.com/user-attachments/assets/c6588062-31c8-4d95-9cc0-c470bf2ea8eb" />
+
 
 ---
 
-## 4.7 Post-Exploitation and Documentation
+## 7. Post-Exploitation and Documentation
 
 After obtaining root access, the final phase focused on retrieving the flags and documenting the assessment results.
 
@@ -809,7 +845,8 @@ This confirmed that the user-level objective of the TryHackMe room had been achi
 
 **Evidence:**
 
-![User Flag](screenshots/27_user_flag.png)
+<img width="880" height="201" alt="image" src="https://github.com/user-attachments/assets/242a2f55-b684-426b-a0e9-d5b734289443" />
+
 
 ### Step 2: Retrieving the Root Flag
 
@@ -831,7 +868,8 @@ This confirmed that root-level access had been achieved and the final objective 
 
 **Evidence:**
 
-![Root Flag](screenshots/28_root_flag.png)
+<img width="880" height="201" alt="image" src="https://github.com/user-attachments/assets/3568d75e-c97d-478d-8b78-8346e5f339a6" />
+
 
 ---
 
