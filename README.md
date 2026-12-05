@@ -1,9 +1,9 @@
 # TryHackMe: Tomghost – Vulnerability Assessment & Penetration Testing
 
-NAME : ANIS SOFIA BINTI ADNAN
-ID : 52215226027
-LAB : L01B01 
-SUBJECT : IKB21403 VULNERABILITY ANALYSIS
+**NAME:** Anis Sofia Binti Adnan  
+**ID:** 52215226027  
+**LAB:** L01B01  
+**SUBJECT:** IKB21403 Vulnerability Analysis
 
 ## 1. Project Overview
 
